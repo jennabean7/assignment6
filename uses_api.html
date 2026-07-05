@@ -3,36 +3,45 @@
 <head>
     <title>Assignment - API</title>
     <script>
+        // Create event handler for when 'Get Book' is clicked
         window.onload = function(){
             document.getElementById("getbook").onclick = getBook;
-        }
+        } // END function
+        // BEGIN getBook
         function getBook(){
+            // Format the URL using user input
             var url = "https://openlibrary.org/search.json?title=" 
             + document.getElementById("booktitle").value.replace(" ", "+");
+            // Create the GET request
             var req = new XMLHttpRequest();
             req.open("GET", url, true)
+            // Format and display the response data
             req.onreadystatechange = function(){
+                // Only display if the request was successful
                 if(req.readyState == 4 && req.status == 200){
                     data = JSON.parse(this.responseText)
                     numFound = data['docs'].length
                     resultTxt = "";
+                    // Display every result (max 100 results from the API)
                     for(i = 0; i < data['docs'].length; i++){
                         title = data['docs'][i]['title']
                         author = data['docs'][i]['author_name']
                         published = data['docs'][i]['first_publish_year']
                         resultTxt = resultTxt + "<hr><p>Title: " + title + "<br>Author: " + author + "<br>Published: " + published + "</p>"
-                    }
+                    } // END for
 
+                    // Display the results in the divs
                     document.getElementById("found").innerHTML = "<h3>Books found: " + numFound + "</h3>"
                     document.getElementById("result").innerHTML = resultTxt
-                }
-            }
+                } // END if
+            } // END function
+            
+            // Send request
             req.send();
-        }
+        } // END getBook
     </script>
 </head>
 <body>
-
     <h1>Book Lookup</h1>
     <form>
         <div class="usrinput">
