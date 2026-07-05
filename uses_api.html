@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assignment - API</title>
+    <script>
+        window.onload = function(){
+            document.getElementById("getbook").onclick = getBook;
+        }
+        function getBook(){
+            var url = "https://openlibrary.org/search.json?title=" 
+            + document.getElementById("booktitle").value.replace(" ", "+");
+            var req = new XMLHttpRequest();
+            req.open("GET", url, true)
+            req.onreadystatechange = function(){
+                if(req.readyState == 4 && req.status == 200){
+                    data = JSON.parse(this.responseText)
+                    numFound = data['docs'].length
+                    resultTxt = "";
+                    for(i = 0; i < data['docs'].length; i++){
+                        title = data['docs'][i]['title']
+                        author = data['docs'][i]['author_name']
+                        published = data['docs'][i]['first_publish_year']
+                        resultTxt = resultTxt + "<hr><p>Title: " + title + "<br>Author: " + author + "<br>Published: " + published + "</p>"
+                    }
+
+                    document.getElementById("found").innerHTML = "<h3>Books found: " + numFound + "</h3>"
+                    document.getElementById("result").innerHTML = resultTxt
+                }
+            }
+            req.send();
+        }
+    </script>
+</head>
+<body>
+
+    <h1>Book Lookup</h1>
+    <form>
+        <div class="usrinput">
+            <label for="booktitle">Enter a book title: </label>
+            <input type="text" name="booktitle" id="booktitle" value="handmaids tale">
+            <input type="button" name="getbook" id="getbook" value="Get Book(s)">
+        </div>
+    </form>
+    <div id="found"></div>
+    <div id="result"></div>
+</body>
+</html>
